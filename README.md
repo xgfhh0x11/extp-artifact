@@ -8,7 +8,9 @@ core, the raw boot logs and the scripts that derive every measured number in the
 paper from them, the seL4/EXTp VMM boot images used for the bare-metal runs, and
 the paper figures.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23403670.svg)](https://doi.org/10.5281/zenodo.23403670)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22849590.svg)](https://doi.org/10.5281/zenodo.22849590)
+
+**Version 3 (October 2026, doi:10.5281/zenodo.23575086)** corrects the statement of the L4.verified assumptions in the paper (seL4's verified `X64` configuration excludes VT-x hypervisor mode, and x86-64 has no integrity/confidentiality proofs); the measurements, scripts and the artifact bundle are unchanged from version 2. The DOI badge above is the concept DOI and resolves to the latest version.
 
 **Version 2 (October 2026, doi:10.5281/zenodo.23403670).** Version 1 (doi:10.5281/zenodo.22849591) reported false-positive rates measured
 with a different statistic than the one the paper's lemma defines, and used a
@@ -37,7 +39,7 @@ Version 1" states them in context.
 | `binaries/demo/` | `kernel-x86_64-pc99` (seL4 microkernel ELF) and `extp-vmm-image-x86_64-pc99` (EXTp VMM rootserver) for the demonstration build (`EXTP_DEMO_BOOT=ON`, `EXTP_NUM_RUNS_OVERRIDE=222`). |
 | `binaries/cross-boot/` | Same pair for the cross-boot stability build, plus `extp-vmm-image-x86_64-pc99.reset`, the state-reset utility image swapped in between collection rounds (see the cross-boot instructions). |
 | `figures/` | The three evaluation figures as shipped in the paper. |
-| `paper/extp.pdf` | Preprint (version 2). |
+| `paper/extp.pdf` | Preprint (version 3). |
 
 ## Raw logs and the numbers derived from them
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 3 — October 2026 — doi:10.5281/zenodo.23575086
+
+Paper text only. seL4's verified `X64` configuration excludes VT-x hypervisor
+mode, and the x86-64 port has no integrity or confidentiality proofs; the
+L4.verified results the paper relies on are therefore stated as an assumption
+about a neighbouring configuration (Sections II, III, V, VII and the Erratum
+appendix). No measurement, script, log or proof changed; the artifact bundle
+is byte-identical to version 2.
+
 ## Version 2 — October 2026 — doi:10.5281/zenodo.23403670
 
 Version 1 (September 2026, doi:10.5281/zenodo.22849591) remains available on
