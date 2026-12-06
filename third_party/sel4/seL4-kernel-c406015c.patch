@@ -1,0 +1,65 @@
+diff --git a/src/arch/x86/kernel/boot_sys.c b/src/arch/x86/kernel/boot_sys.c
+index 55b7066fb..04feacec8 100644
+--- a/src/arch/x86/kernel/boot_sys.c
++++ b/src/arch/x86/kernel/boot_sys.c
+@@ -8,6 +8,7 @@
+ #include <util.h>
+ #include <hardware.h>
+ #include <machine/io.h>
++#include <plat/machine/io.h>
+ #include <arch/machine.h>
+ #include <arch/kernel/apic.h>
+ #include <arch/kernel/cmdline.h>
+@@ -605,6 +606,30 @@ static BOOT_CODE bool_t try_boot_sys_mbi1(
+     return true;
+ }
+ 
++
++/* AX99100 PCIe serial card I/O enable hack
++ * BIOS does not enable I/O space on PCIe serial cards on this platform.
++ * Linux PCI driver does this in pci_enable_device().
++ * seL4 kernel has no PCI enumeration, so we do it manually here before
++ * cmdline_parse calls serial_init() on the card's I/O port.
++ * PCI BDF: bus=6, dev=0, func=0 and func=1 (AX99100 has two serial ports)
++ */
++static BOOT_CODE void enable_ax99100_io(void)
++{
++    /* PCI Config Address: Enable(31) | Bus(23:16) | Dev(15:11) | Func(10:8) | Reg(7:0) */
++    /* Function 0 - first serial port */
++    uint32_t addr = 0x80000000u | (6u << 16) | (0u << 11) | (0u << 8) | 0x04u;
++    out32(0xCF8, addr);
++    uint32_t cmd = in32(0xCFC);
++    out32(0xCFC, (cmd & 0xFFFF0000u) | 0x0007u);  /* I/O + Mem + BusMaster */
++
++    /* Function 1 - second serial port */
++    addr = 0x80000000u | (6u << 16) | (0u << 11) | (1u << 8) | 0x04u;
++    out32(0xCF8, addr);
++    cmd = in32(0xCFC);
++    out32(0xCFC, (cmd & 0xFFFF0000u) | 0x0007u);
++}
++
+ static BOOT_CODE bool_t try_boot_sys_mbi2(
+     multiboot2_header_t *mbi2
+ )
+@@ -627,6 +652,7 @@ static BOOT_CODE bool_t try_boot_sys_mbi2(
+ 
+         if (tag->type == MULTIBOOT2_TAG_CMDLINE) {
+             char const *const cmdline = (char const * const)(behind_tag);
++            enable_ax99100_io();
+             cmdline_parse(cmdline, &cmdline_opt);
+         } else if (tag->type == MULTIBOOT2_TAG_ACPI_1) {
+             if (ACPI_V1_SIZE == tag->size - sizeof(*tag)) {
+diff --git a/src/arch/x86/object/vcpu.c b/src/arch/x86/object/vcpu.c
+index 5f0ba053c..287c3577c 100644
+--- a/src/arch/x86/object/vcpu.c
++++ b/src/arch/x86/object/vcpu.c
+@@ -885,6 +885,9 @@ static exception_t decodeWriteVMCS(cap_t cap, word_t length, bool_t call, word_t
+     case VMX_CONTROL_EXIT_CONTROLS:
+         value = applyFixedBits(value, exit_control_high, exit_control_low);
+         break;
++    case VMX_CONTROL_ENTRY_CONTROLS:
++        value = applyFixedBits(value, entry_control_high, entry_control_low);
++        break;
+     case VMX_GUEST_CR0:
+         value = applyFixedBits(value, cr0_high, cr0_low);
+         break;

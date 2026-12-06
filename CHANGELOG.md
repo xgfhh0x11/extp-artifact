@@ -1,5 +1,19 @@
 # Changelog
 
+## Version 4 — December 2026
+
+Packaging and licensing only; no change to the paper, proofs, scripts, images or logs.
+
+- Removed the seL4 kernel binaries `binaries/demo/kernel-x86_64-pc99` and
+  `binaries/cross-boot/kernel-x86_64-pc99`. The seL4 kernel is GPL-2.0-only. Earlier
+  versions shipped the binaries without the GPL text and without their corresponding source.
+- Added `third_party/`: `THIRD_PARTY_NOTICES.md` and licence texts for the libraries linked
+  into the VMM images (BSD-2-Clause and MIT), and `third_party/sel4/` with the seL4 manifest,
+  the local kernel patch (GPL-2.0-only), the sel4test build-file patch and `KERNEL-BUILD.md`.
+- The licence of the paper PDF now matches the Zenodo record (CC BY 4.0).
+- The boot instructions in `measurements/` still name `kernel-x86_64-pc99`. They are kept
+  unchanged as a record of the runs.
+
 ## Version 3 — October 2026 — doi:10.5281/zenodo.23575086
 
 Paper text only. seL4's verified `X64` configuration excludes VT-x hypervisor

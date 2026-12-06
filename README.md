@@ -5,8 +5,9 @@ Utku Erol, Independent Researcher — utkuerol71@gmail.com
 This repository accompanies the paper (preprint PDF in `paper/`). It contains the
 Isabelle/HOL mechanization of the Counterfactual Soundness Theorem's conditional
 core, the raw boot logs and the scripts that derive every measured number in the
-paper from them, the seL4/EXTp VMM boot images used for the bare-metal runs, and
-the paper figures.
+paper from them, the EXTp VMM boot images used for the bare-metal runs, and
+the paper figures. Since version 4 (December 2026) the seL4 kernel binary is not included and
+third-party licence notices are provided (see `CHANGELOG.md` and the License section).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22849590.svg)](https://doi.org/10.5281/zenodo.22849590)
 
@@ -36,8 +37,9 @@ Version 1" states them in context.
 | `measurements/section6_summary.txt` | Numerical summary of the synthetic demonstration (version-1 thresholds; superseded by `extp_numbers.tex`). |
 | `measurements/cross_boot_BOOT_INSTRUCTIONS.txt` | Cross-boot stability collection protocol and hardware identity (N=34 reported in the paper). |
 | `measurements/demo_BOOT_INSTRUCTIONS.txt` | Counterfactual fuzzing sweep protocol (r8 varied across 33 curated values). |
-| `binaries/demo/` | `kernel-x86_64-pc99` (seL4 microkernel ELF) and `extp-vmm-image-x86_64-pc99` (EXTp VMM rootserver) for the demonstration build (`EXTP_DEMO_BOOT=ON`, `EXTP_NUM_RUNS_OVERRIDE=222`). |
-| `binaries/cross-boot/` | Same pair for the cross-boot stability build, plus `extp-vmm-image-x86_64-pc99.reset`, the state-reset utility image swapped in between collection rounds (see the cross-boot instructions). |
+| `binaries/demo/` | `extp-vmm-image-x86_64-pc99` (EXTp VMM rootserver) for the demonstration build (`EXTP_DEMO_BOOT=ON`, `EXTP_NUM_RUNS_OVERRIDE=222`). |
+| `binaries/cross-boot/` | The same image for the cross-boot stability build, plus `extp-vmm-image-x86_64-pc99.reset`, the state-reset utility image swapped in between collection rounds (see the cross-boot instructions). |
+| `third_party/` | Third-party licence notices and texts; `sel4/` holds the seL4 revisions, the local kernel patch and instructions to rebuild the kernel (`KERNEL-BUILD.md`). |
 | `figures/` | The three evaluation figures as shipped in the paper. |
 | `paper/extp.pdf` | Preprint (version 3). |
 
@@ -99,8 +101,9 @@ them.
 
 Bare metal only: Intel 12th Gen Core (Alder Lake), microcode 0x3e, ASUS Z690,
 UEFI, P-state locked at 4.9 GHz, serial console at 115200 8N1. Boot
-`kernel-x86_64-pc99` with `extp-vmm-image-x86_64-pc99` as the rootserver via a
-multiboot-capable loader; see the `*_BOOT_INSTRUCTIONS.txt` files for the exact
+the seL4 kernel `kernel-x86_64-pc99` (rebuilt as described in
+`third_party/sel4/KERNEL-BUILD.md`; it is not included) with
+`extp-vmm-image-x86_64-pc99` as the rootserver via a multiboot-capable loader; see the `*_BOOT_INSTRUCTIONS.txt` files for the exact
 build flags and the collection protocol. The images are the ones the reported
 numbers were collected with; the VMM source tree is not part of this release.
 
@@ -135,6 +138,11 @@ numbers were collected with; the VMM source tree is not part of this release.
 ## License
 
 Isabelle sources, instructions, scripts and measurement data (including the raw
-logs): MIT (see `LICENSE`). The paper PDF is © 2026 Utku Erol, all rights
-reserved; the seL4 kernel ELF is subject to the seL4 license (GPLv2) of the
-seL4 project.
+logs): MIT (see `LICENSE`). The paper PDF: CC BY 4.0, as stated on the Zenodo record.
+
+Third-party components: the boot images (`*-image-x86_64-pc99`) are linked against
+seL4 user-level libraries (BSD-2-Clause) and musl (MIT); see
+`third_party/THIRD_PARTY_NOTICES.md` and the licence texts in `third_party/licenses/`.
+The seL4 kernel binary (GPL-2.0-only) is not included; `third_party/sel4/KERNEL-BUILD.md`
+gives the exact seL4 revisions, the local kernel patch (GPL-2.0-only), the build
+configuration and the SHA-256 of the kernel that was used.
